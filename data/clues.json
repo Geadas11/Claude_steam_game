@@ -282,7 +282,8 @@
   "importance": 1,
   "related": [
    "tejo_hint",
-   "ines_blog_lastpost"
+   "ines_blog_lastpost",
+   "tejo_at_shop"
   ]
  },
  "rui_fisherman": {
@@ -1704,7 +1705,8 @@
   "related": [
    "wallpaper_watcher",
    "pier_figure",
-   "street_watcher"
+   "street_watcher",
+   "selfie_eyes_closed"
   ]
  },
  "someone_in_the_room": {
@@ -2072,6 +2074,95 @@
   "importance": 3,
   "related": [
    "wall_note_0317"
+  ]
+ },
+ "tejo_at_shop": {
+  "title": "Um gato laranja na Maré",
+  "desc": "Setembro: um gato laranja a dormir em cima dos livros, no balcão da livraria. A Carla não tem gato.",
+  "source": "Galeria · IMG_2190",
+  "importance": 1,
+  "related": [
+   "ines_cat_tejo",
+   "tejo_hint",
+   "tejo_visits_shop"
+  ]
+ },
+ "tejo_visits_shop": {
+  "title": "O gato que dorme no teu lugar",
+  "desc": "A Carla diz que o gato laranja aparece na loja desde o outono passado e dorme sempre no teu banco, quando não estás. Nunca vai a mais lado nenhum da rua.",
+  "source": "Mensagens · Carla",
+  "importance": 2,
+  "related": [
+   "tejo_at_shop",
+   "ines_cat_tejo",
+   "ines_visited_shop"
+  ]
+ },
+ "farol_two_plates": {
+  "title": "Um segundo prato",
+  "desc": "29 de agosto, no Farol. Do outro lado da mesa há outro prato, com cascas de mexilhão. Lembras-te de jantar sozinho nessa noite.",
+  "source": "Galeria · IMG_2155",
+  "importance": 1,
+  "related": [
+   "ordered_for_two"
+  ]
+ },
+ "ordered_for_two": {
+  "title": "Jantar para dois",
+  "desc": "O João lembra-se: nessa noite pediste duas doses e disseste que \"ela já vinha\". Ninguém veio. Comeste devagar, a olhar para a porta.",
+  "source": "Mensagens · João",
+  "importance": 2,
+  "related": [
+   "farol_two_plates",
+   "marta_remembers_them"
+  ]
+ },
+ "tavira_one_coffee": {
+  "title": "Um café, um bolo",
+  "desc": "15 de fevereiro, Tavira. Foste almoçar com a mãe nesse dia. Na mesa só há um café e um bolo.",
+  "source": "Galeria · IMG_1650",
+  "importance": 1,
+  "related": [
+   "tavira_didnt_enter"
+  ]
+ },
+ "tavira_didnt_enter": {
+  "title": "A porta da mãe",
+  "desc": "A mãe conta que em fevereiro chegaste a Tavira mas não entraste em casa. Ficaste no café da praça e disseste por mensagem que \"não conseguias\". Tu não te lembras de nada disto.",
+  "source": "Mensagens · Mãe",
+  "importance": 2,
+  "related": [
+   "tavira_one_coffee",
+   "sofia_sand"
+  ]
+ },
+ "selfie_eyes_closed": {
+  "title": "Os olhos fechados",
+  "desc": "Ela está de olhos fechados, a sorrir, encostada a ti. Tu olhas para a câmara sem saber o que fazer com as mãos.",
+  "source": "Galeria · IMG_3301",
+  "importance": 1,
+  "related": [
+   "pier_watcher_2025"
+  ]
+ },
+ "ines_order_slip": {
+  "title": "Reservado — I.",
+  "desc": "Uma encomenda que nunca foi levantada: \"Livro do Desassossego\". No papel: \"Reservado — I. — levantar 14/10\". Do ano passado.",
+  "source": "Livraria Maré",
+  "importance": 2,
+  "related": [
+   "ines_visited_shop",
+   "clara_meeting"
+  ]
+ },
+ "order_book_sold": {
+  "title": "O livro que ela não levantou",
+  "desc": "A Carla vendeu o livro reservado pela \"I.\" a um homem de fato, que pagou em dinheiro, não quis saco e perguntou se havia mais encomendas em nome dela.",
+  "source": "Mensagens · Carla",
+  "importance": 2,
+  "related": [
+   "ines_order_slip",
+   "vasco_helena_talk"
   ]
  }
 }

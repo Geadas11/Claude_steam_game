@@ -407,6 +407,19 @@ Segue `knowledge/rules.md` R1–R11.
 - Teste `--only=presence` (29): atrai/afasta, de dia nada, caça e apanha em todos os sítios, luz protege,
   cap. sem mortes, pegadas, portas, esconderijo, mudanças com som, morte → recomeço com marca.
 
+## Profundidade nos caps. 1–4 (sessão 5)
+- **Montra de outubro** (cap. 1, a Carla pede para escolher): Cegueira / Desassossego / Ricardo Reis.
+  Volta no cap. 2 (o Daniel vê-a; com o Ricardo Reis a voz manda tirá-lo e a Carla encontra-o virado
+  para dentro) e no cap. 4 (vendas; com o Ricardo Reis, três pancadas no vidro — eco do cap. 5).
+- **Encomenda "Reservado — I. — levantar 14/10"** (cap. 2, na livraria, escolha em pessoa: guardar /
+  estante / lixo): cap. 3 a voz liga-a à Inês; cap. 4 a Carla vendeu-a a "um senhor de fato" (estante)
+  ou o papel voltou preso à porta (lixo).
+- **Pormenores nas fotos** que faltavam: IMG_2190 (gato laranja = o Tejo → a Carla, cap. 4),
+  IMG_2155 (segundo prato no Farol → o João: "pediste duas doses", cap. 4), IMG_1650 (um só café em
+  Tavira → a mãe: não entraste em casa, cap. 4), IMG_3301 (olhos fechados). 9 pistas novas.
+- Revisto pelo agente `revisor-historia` (correções aplicadas) e testado pelo `testador`.
+- Ambiente pessoal "Claude_steam_game" instala o Godot 4.3 no arranque das sessões.
+
 ## Próximas prioridades
 1. **Sessão de jogo humana** (caps. 1–3 primeiro): ritmo, clareza, silêncios, sustos — guia em `docs/PLAYTEST.md`.
 2. **Mais profundidade por capítulo** para chegar às 14 h: mais conversas laterais com escolhas,

@@ -25,6 +25,19 @@ choice carla c4_carla
 end
 wait 3
 carla> Toma um café. Do horrível. Faz milagres
+if vs("montra") == "reis"
+  wait 4
+  carla> E tirei o Ricardo Reis da montra
+  carla> A D. Rosa do segundo andar diz que ontem à noite alguém bateu no vidro, mesmo à frente dele. Três pancadas. Depois mais nada
+  carla> Deve ter sido algum bêbedo do Farol. Mas voltou para a estante. Lá está mais protegido
+  set montra_knocks=true
+elif vs("montra") == "pessoa"
+  wait 4
+  carla> A montra do Pessoa foi um sucesso! Uma senhora ficou meia hora a olhar. Disse que lhe lembrava a filha
+elif vs("montra") == "cegueira"
+  wait 4
+  carla> Vendi quatro Cegueiras da montra num dia. És um génio do marketing
+endif
 wait 6
 carla> Daniel, uma pergunta estranha
 carla> Tu conhecias aquela rapariga da Lumen que morreu no cais? A Inês?
@@ -40,6 +53,20 @@ if flag("told_carla")
 else
   carla> Ah. Pensei que eram amigos. Uma vez vieram cá os dois, lembro-me tão bem. Ela tirou-te o livro da mão e disse que tu lias devagar demais
   clue carla_saw_them_together
+endif
+# a encomenda da "I." (cap. 2): agora a Carla percebe de quem era
+if vs("c2_slip") == "shelf"
+  wait 6
+  carla> E sabes que mais? A encomenda da "I." que ficou na estante
+  carla> Vendi-a ontem ao fim do dia, depois de saíres. A um senhor de fato, muito educado. Pagou em dinheiro e não quis saco
+  carla> Perguntou se havia mais encomendas em nome de Inês Matos. Só aí percebi. A "I." era ela, Daniel
+  clue order_book_sold
+elif vs("c2_slip") == "trash"
+  wait 6
+  carla> E uma coisa esquisita. O papel da encomenda que deitei fora ontem
+  carla> Hoje de manhã estava preso na porta da loja. Do lado de fora. Com o clipe e tudo
+  carla> Guardei-o na caixa. Não sei porquê, deu-me arrepios deitá-lo fora outra vez
+  clue ines_order_slip
 endif
 @end
 
@@ -154,6 +181,64 @@ wait 8
 unknown> Agora já sabes que ele te viu.
 wait 3
 unknown> Não fiques zangado com ele. Ele também não dorme.
+@end
+
+# ---------------------------------------------------------------- pormenores das fotografias
+# o gato da fotografia de setembro (IMG_2190)
+@beat carla_cat
+@when beat("carla_reply4") and clue("tejo_at_shop") and app() == "messages:carla"
+choice carla c4_cat
+  > Carla, o gato laranja da fotografia de setembro, na loja. É teu? | set asked_cat=true
+end
+if flag("asked_cat")
+  wait 20
+  carla> O Bolacha? Não é de ninguém!
+  carla> Aparece cá desde o outono passado. Entra quando abro e dorme sempre no teu banco, atrás do balcão
+  carla> Quando não estás, fica à porta. À espera. Nunca o vi ir a mais lado nenhum da rua
+  clue tejo_visits_shop
+  if clue("tejo_hint") or clue("ines_cat_tejo")
+    wait 10
+    unknown> Chama-se Tejo.
+    wait 3
+    unknown> Ele lembra-se de ti melhor do que tu.
+  endif
+endif
+@end
+
+# o segundo prato no Farol (IMG_2155)
+@beat joao_plates
+@when clue("farol_two_plates") and app() == "messages:joao"
+choice joao c4_plates
+  > João, 29 de agosto. Jantei no Farol. Estava alguém comigo? | set asked_plates=true
+end
+if flag("asked_plates")
+  wait 25
+  joao> 29 de agosto
+  joao> a noite das sardinhas. tava cheio
+  wait 6
+  joao> tavas sozinho dani
+  joao> mas pediste duas doses. e um mexilhao. disseste q ela ja vinha
+  wait 5
+  joao> eu nao perguntei quem. tavas bem disposto. primeira vez em meses
+  joao> comeste devagar a olhar para a porta. depois pagaste as duas e foste embora
+  clue ordered_for_two
+  choice joao c4_plates2
+    > Porque é que nunca me disseste nada? | set joao_plates=why
+    > De quem é que eu estava à espera? | set joao_plates=who
+  end
+  wait 8
+  if vs("joao_plates") == "why"
+    joao> o q é q eu ia dizer
+    joao> "olha ontem jantaste com ninguem"?
+    joao> pensei q era bom sinal. q tinhas conhecido alguem
+    inc trust_joao 1
+  else
+    joao> nao sei dani
+    wait 9
+    joao> nao sei mesmo
+    set joao_dodged_plates=true
+  endif
+endif
 @end
 
 # ---------------------------------------------------------------- Sofia não vem
@@ -315,10 +400,23 @@ wait 1
 choice mae c4_mae
   > Este domingo não consigo, mãe. Desculpa. | set mae4=no
   > Vou tentar. Beijinho. | set mae4=maybe
+  > {if clue("tavira_one_coffee")} Mãe, em fevereiro almocei contigo em Tavira? | set mae4=feb
 end
 wait 4
-mae> esta bem filho. eu guardo-te um bocadinho
-mae> e liga-me amanha. a tua irma diz que estas mais magro
+if vs("mae4") == "feb"
+  mae> almocaste nada filho
+  mae> chegaste a praca e mandaste mensagem do cafe a dizer que nao conseguias entrar. que estava gente a mais
+  mae> nao estava ninguem em casa. so eu
+  wait 5
+  mae> fui la abaixo e ja tinhas ido. a senhora do cafe disse que estiveste uma hora a olhar para o telemovel
+  mae> nao te lembras?
+  clue tavira_didnt_enter
+  wait 4
+  mae> vem amanha. eu nao faco perguntas. so bacalhau
+else
+  mae> esta bem filho. eu guardo-te um bocadinho
+  mae> e liga-me amanha. a tua irma diz que estas mais magro
+endif
 @end
 
 @beat meridiano_mail

@@ -108,6 +108,51 @@ wait 7
 world say Carla «E arruma-me os Saramagos, por favor. É outubro.»
 @end
 
+# a montra que escolheste ontem (cap. 1)
+@beat montra_seen
+@when beat("to_work") and since("to_work", 40) and loc("livraria") and vs("montra") != ""
+if vs("montra") == "reis"
+  world think O Ricardo Reis da Carla, no meio da montra, com um papel: «não está à venda». Ao sol parece mais velho. A lombada está inchada.
+elif vs("montra") == "pessoa"
+  world think O Desassossego na montra, entre as velas. «A literatura é a maneira mais agradável de ignorar a vida.» A Carla escolheu bem a página.
+else
+  world think A Cegueira na montra, em pilha. Uma senhora já parou a ler a contracapa através do vidro.
+endif
+@end
+
+# uma encomenda que ninguém levantou: volta no cap. 3 (a voz) e no 4 (a Carla)
+@beat order_slip
+@when beat("to_work") and since("to_work", 120) and loc("livraria")
+world say Carla «Daniel, olha o que encontrei na gaveta das encomendas.»
+wait 6
+world say Carla «Uma reserva que nunca ninguém levantou. "Livro do Desassossego". Está aqui há um ano.»
+wait 6
+world think Preso à capa com um clipe, um papel: «Reservado — I. — levantar 14/10». A letra é redonda, apressada. Conheço esta letra. Não sei de onde.
+wait 4
+if vs("montra") == "pessoa"
+  world say Carla «Logo o Desassossego, que tu puseste na montra. Coincidências.»
+  wait 4
+endif
+world say Carla «Só tem a inicial. Deito fora? Ou volta para a estante?»
+choice aqui c2_slip
+  > [Guardar o papel no bolso] | set c2_slip=kept
+  > Volta para a estante. Alguém há de querer. | set c2_slip=shelf
+  > Deita fora. Um ano é muito tempo. | set c2_slip=trash
+end
+wait 2
+if vs("c2_slip") == "kept"
+  world think Dobro o papel em quatro e guardo-o. Não sei porquê. A mão fez sozinha.
+  clue ines_order_slip
+elif vs("c2_slip") == "shelf"
+  world say Carla «Fica na literatura portuguesa. Ao pé do meu amuleto, que gosta de companhia.»
+else
+  world say Carla «Tens razão. Um ano é muito tempo.»
+  wait 4
+  world think Ela deita o papel no cesto. O livro fica no balcão, sem dono.
+endif
+set c2_slip_done=true
+@end
+
 @beat carla_red_key
 @when beat("to_work") and since("to_work", 200) and loc("livraria")
 world say Carla «Daniel, essa fita vermelha no teu porta-chaves... eu já vi isso em algum lado.»
@@ -132,11 +177,20 @@ choice unknown c2_saramago
   > [Não responder]
 end
 wait 4
-unknown> Deixa o Ricardo Reis onde está.
-wait 3
-typing unknown unknown 5
-wait 2
-unknown> Ainda não.
+if vs("montra") == "reis"
+  unknown> Tira o Ricardo Reis da montra.
+  wait 3
+  unknown> Toda a gente o vê, agora. Não é só a Carla que olha para ele.
+  wait 3
+  unknown> Antes que alguém repare.
+  set montra_warned=true
+else
+  unknown> Deixa o Ricardo Reis onde está.
+  wait 3
+  typing unknown unknown 5
+  wait 2
+  unknown> Ainda não.
+endif
 clue unknown_mentions_book
 @end
 
@@ -353,7 +407,11 @@ choice carla c2_carla_eve
 end
 wait 2
 carla> Que orgulho. Bom fim de semana Daniel
-carla> Ah! Não mexeste no meu Ricardo Reis, pois não? Estava um bocadinho fora do sítio
+if vs("montra") == "reis"
+  carla> Ah! Mexeste no meu Ricardo Reis na montra? Estava virado para dentro. Para a loja
+else
+  carla> Ah! Não mexeste no meu Ricardo Reis, pois não? Estava um bocadinho fora do sítio
+endif
 choice carla c2_carla_book
   > Não mexi. Juro | set carla_book=no
   > Não... deve ter sido um cliente | set carla_book=client

@@ -49,7 +49,20 @@
   "aspect": 1.0,
   "scene": {
    "preset": "cat"
-  }
+  },
+  "hotspots": [
+   {
+    "r": [
+     0.22,
+     0.44,
+     0.44,
+     0.27
+    ],
+    "zoom": 1.8,
+    "clue": "tejo_at_shop",
+    "label": "Um gato laranja, a dormir em cima dos livros novos. A Carla não tem gato."
+   }
+  ]
  },
  "IMG_2155": {
   "file": "IMG_2155.jpg",
@@ -61,7 +74,20 @@
   "scene": {
    "preset": "food",
    "food": "#c98a3a"
-  }
+  },
+  "hotspots": [
+   {
+    "r": [
+     0.86,
+     0.26,
+     0.14,
+     0.18
+    ],
+    "zoom": 2.0,
+    "clue": "farol_two_plates",
+    "label": "Do outro lado da mesa, outro prato. Cascas de mexilhão. Jantaste sozinho nessa noite. Não jantaste?"
+   }
+  ]
  },
  "IMG_2101": {
   "file": "IMG_2101.jpg",
@@ -324,7 +350,20 @@
   "scene": {
    "preset": "food",
    "food": "#5a2a1a"
-  }
+  },
+  "hotspots": [
+   {
+    "r": [
+     0.12,
+     0.6,
+     0.58,
+     0.3
+    ],
+    "zoom": 1.6,
+    "clue": "tavira_one_coffee",
+    "label": "Um café. Uma fatia de bolo. Foste a Tavira almoçar com a mãe nesse dia."
+   }
+  ]
  },
  "IMG_1433": {
   "file": "IMG_1433.jpg",
@@ -873,7 +912,20 @@
     }
    ]
   },
-  "pair": "IMG_3302"
+  "pair": "IMG_3302",
+  "hotspots": [
+   {
+    "r": [
+     0.18,
+     0.3,
+     0.34,
+     0.34
+    ],
+    "zoom": 1.8,
+    "clue": "selfie_eyes_closed",
+    "label": "Ela fecha os olhos e sorri. Tu olhas para a câmara sem saber o que fazer com as mãos."
+   }
+  ]
  },
  "IMG_3302": {
   "file": "IMG_3302.jpg",

@@ -98,6 +98,30 @@ endif
 clue unknown_says_there
 @end
 
+# a encomenda da "I." (cap. 2) faz sentido: ela morreu no dia em que a ia levantar
+@beat slip_payoff
+@when flag("knows_ines_dead") and flag("c2_slip_done") and since("found_death", 40)
+if vs("c2_slip") == "kept"
+  world think O papel da livraria ainda está no bolso do casaco. «Reservado — I. — levantar 14/10». Ela morreu no dia 14. A letra redonda. É a letra dela.
+  wait 6
+  vibrate
+  unknown> Era para ti.
+  wait 3
+  unknown> Ia levantá-lo de manhã. Depois do cais.
+  set slip_understood=true
+elif vs("c2_slip") == "shelf"
+  wait 4
+  unknown> O livro ainda está na estante?
+  wait 3
+  unknown> Alguém vai levá-lo.
+else
+  wait 4
+  unknown> Deitaste fora o meu livro.
+  wait 4
+  unknown> Não faz mal. Eu também já não o ia ler.
+endif
+@end
+
 # ---------------------------------------------------------------- Rui
 @beat rui_open
 @when phone("rui_known") and app() == "messages:rui"

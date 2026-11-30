@@ -187,6 +187,27 @@ carla> Boa noite querido
 set carla_done=true
 @end
 
+# a montra de outubro: a escolha volta nos caps. 2 (a voz, a Carla) e 4
+@beat carla_montra
+@when beat("carla_reply") and since("carla_reply", 25)
+carla> Ah, e outra coisa! Amanhã cedo, antes do dentista, mudo a montra
+carla> Outubro pede um livro triste. Tu escolhes, que tens melhor olho do que eu. Qual vai para o meio?
+choice carla c1_montra
+  > "Ensaio sobre a Cegueira". Os Saramagos acabaram de chegar | set montra=cegueira
+  > "Livro do Desassossego". Outubro é do Pessoa | set montra=pessoa
+  > O teu Ricardo Reis. Já é tempo de alguém o ver | set montra=reis
+end
+wait 2.5
+if vs("montra") == "reis"
+  carla> O meu amuleto?? Na montra??
+  carla> ...está bem. Mas fica escrito "não está à venda". Nem que me paguem a renda
+elif vs("montra") == "pessoa"
+  carla> Que bonito. Ponho-o ao pé das velas, aberto numa página bonita
+else
+  carla> Clássico. E vende-se sozinho, que é o que eu gosto
+endif
+@end
+
 # ---------------------------------------------------------------- Mãe
 @beat mae_msg
 @when since("setup", 100)
