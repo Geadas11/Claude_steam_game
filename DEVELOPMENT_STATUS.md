@@ -417,6 +417,15 @@ Segue `knowledge/rules.md` R1–R11.
 - **Pormenores nas fotos** que faltavam: IMG_2190 (gato laranja = o Tejo → a Carla, cap. 4),
   IMG_2155 (segundo prato no Farol → o João: "pediste duas doses", cap. 4), IMG_1650 (um só café em
   Tavira → a mãe: não entraste em casa, cap. 4), IMG_3301 (olhos fechados). 9 pistas novas.
+- **A Sofia no turno da noite** (cap. 3, se no cap. 1 disseste que acordas "às 3 e tal"): faz-te
+  companhia até passar das 3; às 03:17 vê o teu estado "em chamada" (pista `sofia_saw_call`); no
+  cap. 4 confirma o registo.
+- **O Pedro e as ações da Lumen** (cap. 4, consequência do conselho do cap. 1) e o boato da
+  "consultoria clínica e de reputação" de 180 mil euros (pista `lumen_paid_consulting`).
+- **A Bolacha** (a gata da Maré, já presente nos caps. 9+): apareceu à porta na manhã de 14/10/2025;
+  a voz: "Eu vinha sempre ler antes de abrirem."
+- `tools/gen_clues.py` estava desatualizado (faltavam 14 pistas): sincronizado com `data/clues.json`
+  e verificado — gera exatamente as 219 pistas.
 - Revisto pelo agente `revisor-historia` (correções aplicadas) e testado pelo `testador`.
 - Ambiente pessoal "Claude_steam_game" instala o Godot 4.3 no arranque das sessões.
 

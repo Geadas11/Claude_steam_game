@@ -206,6 +206,66 @@ else
 endif
 @end
 
+# ---------------------------------------------------------------- a Sofia no turno da noite
+# só se no cap. 1 lhe disseste que acordas sempre "às 3 e tal"
+@beat sofia_night
+@when at("02:35") and flag("told_sofia_317") and not coop()
+sofia> Pausa do turno. 2 e 35
+sofia> Disseste-me que acordavas sempre às 3 e tal. Estás acordado, mano?
+@end
+
+@beat sofia_night_reply
+@when beat("sofia_night") and read("sofia")
+wait 1
+choice sofia c3_sofia_night
+  > Estou. Não consigo dormir | set sofia_night=awake
+  > Ficas comigo até passar das 3? | set sofia_night=stay
+  > Estava a dormir. Vai trabalhar | set sofia_night=lie
+end
+wait 3
+if vs("sofia_night") == "stay"
+  sofia> Fico. Tenho quarenta minutos de pausa e um café de máquina que sabe a pneu
+  sofia> Escreve-me qualquer coisa de cinco em cinco minutos. Se não escreveres, fico a olhar para o ecrã até escreveres
+  set sofia_watch=true
+elif vs("sofia_night") == "awake"
+  sofia> Eu sei. Estás online há duas horas
+  sofia> Põe o telemóvel longe da cama. Digo isto aos doentes e eles também não fazem
+else
+  sofia> Mentiroso. Estás online
+  sofia> Pronto. Volto para o piso. Gosto de ti
+endif
+@end
+
+# ela vê o que tu não consegues provar: o telemóvel esteve mesmo em chamada
+@beat sofia_saw_call
+@when flag("sofia_watch") and answered("c3_ines")
+wait 20
+sofia> Daniel?
+sofia> O teu estado diz "em chamada"
+sofia> Com quem é que estás a falar às 3 da manhã?
+choice sofia c3_sofia_who
+  > Ligaram-me. Do número das mensagens | set told_sofia_call=true
+  > Com ninguém | set told_sofia_call=false
+end
+wait 5
+if flag("told_sofia_call")
+  sofia> Do número que te anda a mandar fotografias?
+  wait 6
+  sofia> Não. Não me expliques agora. Às 8 saio e ligo-te. Atende, mano
+else
+  sofia> "Com ninguém" e a app diz que estiveste em chamada agora mesmo
+  sofia> Amanhã falamos. A sério
+endif
+clue sofia_saw_call
+@end
+
+@beat sofia_missed_call
+@when flag("sofia_watch") and missed("c3_ines")
+wait 30
+sofia> O teu telemóvel tocou? Estavas online às 3 e 17 e depois desapareceste
+sofia> Diz-me só que estás bem
+@end
+
 # ---------------------------------------------------------------- silêncio
 @beat watched
 @when at("02:20")

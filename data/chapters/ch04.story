@@ -186,22 +186,21 @@ unknown> Não fiques zangado com ele. Ele também não dorme.
 # ---------------------------------------------------------------- pormenores das fotografias
 # o gato da fotografia de setembro (IMG_2190)
 @beat carla_cat
-@when beat("carla_reply4") and clue("tejo_at_shop") and app() == "messages:carla"
+@when beat("carla_reply4") and clue("shop_cat_photo") and app() == "messages:carla"
 choice carla c4_cat
-  > Carla, o gato laranja da fotografia de setembro, na loja. É teu? | set asked_cat=true
+  > Carla, a Bolacha. Desde quando é que ela está na loja? | set asked_cat=true
 end
 if flag("asked_cat")
   wait 20
-  carla> O Bolacha? Não é de ninguém!
-  carla> Aparece cá desde o outono passado. Entra quando abro e dorme sempre no teu banco, atrás do balcão
-  carla> Quando não estás, fica à porta. À espera. Nunca o vi ir a mais lado nenhum da rua
-  clue tejo_visits_shop
-  if clue("tejo_hint") or clue("ines_cat_tejo")
-    wait 10
-    unknown> Chama-se Tejo.
-    wait 3
-    unknown> Ele lembra-se de ti melhor do que tu.
-  endif
+  carla> A Bolacha? Desde o outono passado
+  carla> Apareceu numa manhã de outubro, sentada à porta, encharcada até aos ossos. Quando abri, entrou como se a loja fosse dela
+  carla> Foi no dia 14. Lembro-me porque foi o dia em que soubemos da rapariga do cais
+  carla> Dorme sempre no teu banco. Quando não estás, fica à porta. À espera
+  clue bolacha_arrived
+  wait 10
+  unknown> Ela esperou por mim nessa manhã.
+  wait 3
+  unknown> Eu vinha sempre ler antes de abrirem. Dava-lhe metade do croissant.
 endif
 @end
 
@@ -247,6 +246,12 @@ endif
 sofia> Mano, má notícia
 sofia> A Rute ficou doente e não consigo trocar o turno. Não posso ir hoje
 sofia> Vou para a semana, prometo. Desculpa!!
+if flag("told_sofia_call")
+  wait 5
+  sofia> E sobre esta madrugada
+  sofia> Vi o teu registo na app. Às 3 e 17 estiveste mesmo em chamada
+  sofia> Não estou zangada. Estou com medo, que é diferente
+endif
 @end
 
 @beat sofia_cancel_reply
@@ -386,6 +391,43 @@ elif vs("told_group_eco") == "false"
   grupo:joao> finalmente alguem reconhece
   grupo:pedro> o nokia nem tem whatsapp. como é que estás a escrever isto
   grupo:joao> magia
+endif
+@end
+
+# ---------------------------------------------------------------- o Pedro e as ações (o conselho do cap. 1)
+@beat pedro_shares
+@when at("13:40") and vs("pedro_eco") != ""
+if vs("pedro_eco") == "joke"
+  pedro> as minhas 3 ações da lumen. compradas quinta à noite por tua causa
+  pedro> já perdi 4 euros e 20. a culpa é oficialmente tua
+elif vs("pedro_eco") == "against"
+  pedro> afinal não comprei as ações. caíram 4% ontem
+  pedro> és o meu guru financeiro. vou pôr uma vela por ti
+else
+  pedro> o chatbot do banco disse para comprar. comprei 2. caíram 4%
+  pedro> nunca mais confio numa máquina. exceto nesta. tu percebes
+endif
+wait 4
+pedro> e olha isto. num fórum de investidores dizem que a lumen tem um "risco reputacional" por causa de uma morte do ano passado
+pedro> uma funcionária. é a rapariga do cais, não é?
+@end
+
+@beat pedro_shares_reply
+@when beat("pedro_shares") and read("pedro")
+wait 1
+choice pedro c4_pedro
+  > É. Manda-me o que leste. | set pedro_link=true
+  > Pedro, não fales disso. A sério. | set pedro_link=false
+end
+wait 4
+if flag("pedro_link")
+  pedro> diz que em novembro a lumen pagou 180 mil euros em "consultoria clínica e de reputação"
+  pedro> duas semanas depois da morte. está no relatório de contas, nota 14
+  pedro> não sei se quer dizer alguma coisa. é um fórum de gente que perde dinheiro
+  clue lumen_paid_consulting
+else
+  pedro> ok. desculpa
+  pedro> às vezes esqueço-me que tu trabalhavas lá
 endif
 @end
 

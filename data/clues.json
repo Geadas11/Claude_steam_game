@@ -282,8 +282,7 @@
   "importance": 1,
   "related": [
    "tejo_hint",
-   "ines_blog_lastpost",
-   "tejo_at_shop"
+   "ines_blog_lastpost"
   ]
  },
  "rui_fisherman": {
@@ -2076,25 +2075,23 @@
    "wall_note_0317"
   ]
  },
- "tejo_at_shop": {
-  "title": "Um gato laranja na Maré",
-  "desc": "Setembro: um gato laranja a dormir em cima dos livros, no balcão da livraria. A Carla não tem gato.",
+ "shop_cat_photo": {
+  "title": "A Bolacha em setembro",
+  "desc": "Setembro: a Bolacha, a gata da Maré, a dormir em cima dos livros novos, no balcão. Exatamente onde dorme sempre: no teu lugar.",
   "source": "Galeria · IMG_2190",
   "importance": 1,
   "related": [
-   "ines_cat_tejo",
-   "tejo_hint",
-   "tejo_visits_shop"
+   "bolacha_arrived",
+   "ines_visited_shop"
   ]
  },
- "tejo_visits_shop": {
-  "title": "O gato que dorme no teu lugar",
-  "desc": "A Carla diz que o gato laranja aparece na loja desde o outono passado e dorme sempre no teu banco, quando não estás. Nunca vai a mais lado nenhum da rua.",
+ "bolacha_arrived": {
+  "title": "A gata que apareceu no dia 14",
+  "desc": "A Bolacha apareceu à porta da Maré na manhã de 14 de outubro do ano passado, encharcada — no dia em que se soube da morte no cais. Desde então dorme no teu banco e espera por ti à porta.",
   "source": "Mensagens · Carla",
   "importance": 2,
   "related": [
-   "tejo_at_shop",
-   "ines_cat_tejo",
+   "shop_cat_photo",
    "ines_visited_shop"
   ]
  },
@@ -2162,6 +2159,24 @@
   "importance": 2,
   "related": [
    "ines_order_slip",
+   "vasco_helena_talk"
+  ]
+ },
+ "sofia_saw_call": {
+  "title": "Em chamada",
+  "desc": "Às 03:17 a Sofia, no turno da noite, viu o teu estado: «em chamada». Não foi um sonho: alguém do outro lado viu o telemóvel ligado.",
+  "source": "Mensagens · Sofia",
+  "importance": 2,
+  "related": [
+   "call_from_dead"
+  ]
+ },
+ "lumen_paid_consulting": {
+  "title": "Consultoria clínica e de reputação",
+  "desc": "Segundo um fórum de investidores, em novembro do ano passado — semanas depois da morte — a Lumen pagou 180 mil euros em \"consultoria clínica e de reputação\". Relatório de contas, nota 14.",
+  "source": "Mensagens · Pedro",
+  "importance": 2,
+  "related": [
    "vasco_helena_talk"
   ]
  }
