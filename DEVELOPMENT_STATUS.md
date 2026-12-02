@@ -429,6 +429,13 @@ Segue `knowledge/rules.md` R1–R11.
 - Revisto pelo agente `revisor-historia` (correções aplicadas) e testado pelo `testador`.
 - Ambiente pessoal "Claude_steam_game" instala o Godot 4.3 no arranque das sessões.
 
+## Unreal (avaliação, sessão 5)
+- O autor quer avaliar o Unreal para mais qualidade visual. Decisão: primeiro um **protótipo** (o Cais
+  Velho à noite) feito pelo Claude no PC do autor, através do MCP **runreal/unreal-mcp** (MIT, Python
+  Remote Execution do editor). Guia e instalador em `unreal/` (`README.md`, `LIGAR_MCP.bat`).
+- O MCP só funciona com o Claude Code a correr no PC onde está o Unreal (não a partir da nuvem).
+- Passar o jogo inteiro é uma reescrita (história/textos/fotos/sons aproveitam-se; o código não).
+
 ## Próximas prioridades
 1. **Sessão de jogo humana** (caps. 1–3 primeiro): ritmo, clareza, silêncios, sustos — guia em `docs/PLAYTEST.md`.
 2. **Mais profundidade por capítulo** para chegar às 14 h: mais conversas laterais com escolhas,
